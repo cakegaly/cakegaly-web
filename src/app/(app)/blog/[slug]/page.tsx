@@ -37,25 +37,11 @@ export async function generateMetadata({
       description: post.metadata.description,
       type: 'article',
       url: absoluteUrl(`/blog/${post.slug}`),
-      images: [
-        {
-          url: `/og?title=${encodeURIComponent(
-            post.metadata.title
-          )}&description=${encodeURIComponent(post.metadata.description)}`,
-        },
-      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.metadata.title,
       description: post.metadata.description,
-      images: [
-        {
-          url: `/og?title=${encodeURIComponent(
-            post.metadata.title
-          )}&description=${encodeURIComponent(post.metadata.description)}`,
-        },
-      ],
       creator: '@cakegaly',
     },
   };
