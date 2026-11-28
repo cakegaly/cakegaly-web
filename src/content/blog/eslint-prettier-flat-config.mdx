@@ -83,7 +83,7 @@ React と Next.js の推奨ルールを適用します。
 `@next/eslint-plugin-next` は、Flat Config に対応した Next.js 公式のプラグインです。
 
 ```js
-eslintPluginReact.configs.flat.recommended,
+(eslintPluginReact.configs.flat.recommended,
   eslintPluginReact.configs.flat['jsx-runtime'],
   {
     plugins: {
@@ -97,7 +97,7 @@ eslintPluginReact.configs.flat.recommended,
       '@next/next/no-img-element': 'error',
       'react/prop-types': 'off',
     },
-  };
+  });
 ```
 
 #### TypeScript 向けのルール設定
@@ -105,7 +105,7 @@ eslintPluginReact.configs.flat.recommended,
 TypeScript の推奨ルールと、型情報を含めたチェックを有効にします。
 
 ```js
-tsEslint.configs.recommended,
+(tsEslint.configs.recommended,
   {
     languageOptions: {
       parser: tsEslint.parser,
@@ -118,7 +118,7 @@ tsEslint.configs.recommended,
       ],
       '@typescript-eslint/explicit-function-return-type': 'off',
     },
-  };
+  });
 ```
 
 #### Tailwind CSS
