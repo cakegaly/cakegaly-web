@@ -71,45 +71,43 @@ export async function GET(request: Request) {
     const lineHeight = 80;
 
     return new ImageResponse(
-      (
+      <div
+        style={{
+          height: '100%',
+          width: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundImage: `url(${backgroundImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
         <div
           style={{
-            height: '100%',
-            width: '100%',
             display: 'flex',
+            flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundImage: `url(${backgroundImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            {titleLines.map((line, index) => (
-              <div
-                key={index}
-                style={{
-                  fontSize: 60,
-                  fontWeight: 'bold',
-                  color: 'white',
-                  fontFamily: fonts.length > 0 ? 'MPlusRounded' : 'sans-serif',
-                  textAlign: 'center',
-                  lineHeight: `${lineHeight}px`,
-                }}
-              >
-                {line}
-              </div>
-            ))}
-          </div>
+          {titleLines.map((line, index) => (
+            <div
+              key={index}
+              style={{
+                fontSize: 60,
+                fontWeight: 'bold',
+                color: 'white',
+                fontFamily: fonts.length > 0 ? 'MPlusRounded' : 'sans-serif',
+                textAlign: 'center',
+                lineHeight: `${lineHeight}px`,
+              }}
+            >
+              {line}
+            </div>
+          ))}
         </div>
-      ),
+      </div>,
       {
         width: 1200,
         height: 630,
@@ -119,28 +117,26 @@ export async function GET(request: Request) {
   } catch (error) {
     console.error('OG image generation error:', error);
     return new ImageResponse(
-      (
+      <div
+        style={{
+          height: '100%',
+          width: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: '#282d3e',
+        }}
+      >
         <div
           style={{
-            height: '100%',
-            width: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: '#282d3e',
+            fontSize: '48px',
+            fontWeight: 'bold',
+            color: '#ffffff',
           }}
         >
-          <div
-            style={{
-              fontSize: '48px',
-              fontWeight: 'bold',
-              color: '#ffffff',
-            }}
-          >
-            cakegaly.com
-          </div>
+          cakegaly.com
         </div>
-      ),
+      </div>,
       {
         width: 1200,
         height: 630,
