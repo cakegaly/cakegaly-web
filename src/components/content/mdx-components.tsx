@@ -1,5 +1,4 @@
 import * as React from 'react';
-import Image from 'next/image';
 
 import {
   Table,
@@ -205,23 +204,6 @@ export const mdxComponents = {
       </>
     );
   },
-  Image: ({
-    src,
-    className,
-    width,
-    height,
-    alt,
-    ...props
-  }: React.ComponentProps<'img'>) => (
-    <Image
-      className={cn('mt-6 rounded-md border', className)}
-      src={typeof src === 'string' ? src : ''}
-      width={Number(width)}
-      height={Number(height)}
-      alt={alt || ''}
-      {...props}
-    />
-  ),
   Callout: ({ className, ...props }: React.ComponentProps<typeof Callout>) => (
     <Callout className={cn('mt-6', className)} {...props} />
   ),
