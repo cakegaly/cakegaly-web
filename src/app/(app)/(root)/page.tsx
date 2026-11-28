@@ -1,6 +1,5 @@
 import { ProfileCard } from '@/components/shared/profile-card';
 import { BlogList } from '@/features/blog/components/blog-list';
-import { ToolList } from '@/features/tool/components/tool-list';
 import { siteConfig } from '@/lib/config';
 
 export const dynamic = 'force-static';
@@ -17,14 +16,8 @@ export default async function IndexPage() {
               <ProfileCard />
             </div>
             <div className="flex flex-col gap-4">
-              <div className="flex flex-col gap-4">
-                <h2 className="font-medium">Writing</h2>
-                <BlogList withZenn limit={5} showMore />
-              </div>
-              <div className="flex flex-col gap-4">
-                <h2 className="font-medium">Tools</h2>
-                <ToolList />
-              </div>
+              <h2 className="font-medium">Writing</h2>
+              <BlogList withZenn limit={5} showMore />
             </div>
           </div>
         </div>

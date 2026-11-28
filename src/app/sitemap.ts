@@ -2,7 +2,6 @@ import type { MetadataRoute } from 'next';
 
 import { getBlogPosts } from '@/features/blog/lib/blog';
 import { INTERNAL_BLOG_TAGS } from '@/features/blog/lib/config';
-import { tools } from '@/features/tool/lib/config';
 import { siteConfig } from '@/lib/config';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -18,10 +17,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${baseUrl}/tag/${tag.slug}`,
   }));
 
-  const toolPages = tools.map((tool) => ({
-    url: `${baseUrl}${tool.href}`,
-  }));
-
   const staticPages = [
     {
       url: baseUrl,
@@ -31,5 +26,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  return [...staticPages, ...blogPages, ...tagPages, ...toolPages];
+  return [...staticPages, ...blogPages, ...tagPages];
 }
