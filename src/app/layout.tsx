@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-import { TailwindIndicator } from '@/components/shared/tailwind-indicator';
 import { ThemeProvider } from '@/components/shared/theme-provider';
 import { META_THEME_COLORS, siteConfig } from '@/lib/config';
 import { fontVariables } from '@/lib/fonts';
@@ -78,10 +77,7 @@ export default function RootLayout({
         <meta name="theme-color" content={META_THEME_COLORS.light} />
       </head>
       <body className={cn('bg-canvas font-sans antialiased', fontVariables)}>
-        <ThemeProvider>
-          {children}
-          <TailwindIndicator />
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
