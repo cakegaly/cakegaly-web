@@ -18,7 +18,7 @@ export async function getBlogs({
     .map((post) => ({
       title: post.metadata.title,
       pubDate: formatDate(post.metadata.date),
-      link: `/blog/${post.slug}`,
+      link: `/${post.slug}`,
     }));
 
   const externalPosts: Blog[] = withZenn
